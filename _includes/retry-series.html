@@ -1,10 +1,10 @@
 {%- comment -%}
-  Routes readers between the three pieces about the Graph duplicate-send bug,
-  which overlap. Usage: {% include retry-series.html current="graph|keel|kiota" %}
+  Routes readers between the pieces about the Graph duplicate-send bug and its
+  follow-ups, which overlap. Usage: {% include retry-series.html current="graph|keel|kiota|closed" %}
 {%- endcomment -%}
-{%- assign items = "graph|/writing/2026/graph-sendmail-duplicate-sends/|Your Send-MailMessage replacement might be sending email twice|what to change in PowerShell scripts that send mail through Graph;keel|/projects/keel/|Keel: the retry that could send one alert four times|how the library around it was redesigned, and the safeguards it gained;kiota|/writing/2026/one-retry-fix-eight-sdks/|One retry fix, eight Kiota SDKs|the upstream fix in Microsoft’s SDKs, ported to eight languages" | split: ";" -%}
+{%- assign items = "graph|/writing/2026/graph-sendmail-duplicate-sends/|Your Send-MailMessage replacement might be sending email twice|what to change in PowerShell scripts that send mail through Graph;keel|/projects/keel/|Keel: the retry that could send one alert four times|how the library around it was redesigned, and the safeguards it gained;kiota|/writing/2026/one-retry-fix-eight-sdks/|One retry fix, eight Kiota SDKs|the upstream fix in Microsoft’s SDKs, ported to eight languages;closed|/writing/2026/the-fix-i-closed/|The fix I closed|a redirect bug found while porting, and why the maintainers’ fix replaced mine" | split: ";" -%}
 <aside class="series" aria-label="Related pieces">
-  <p><strong>This bug from three angles</strong></p>
+  <p><strong>The retry series</strong></p>
   <ul>
   {%- for item in items %}
     {%- assign f = item | split: "|" %}

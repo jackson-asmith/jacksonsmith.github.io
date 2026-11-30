@@ -162,3 +162,6 @@ card("post-checks-evidence.png", "Writing",
      "Checks that parsed their own evidence")
 card("post-four-releases.png", "Writing",
      "Four releases GitHub never built")
+card("post-fix-i-closed.png", "Writing",
+     "The fix I closed",
+     "Four review rounds pointed at the design, not the code.")
