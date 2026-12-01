@@ -6,11 +6,11 @@ description: Jackson Smith is a software engineer who spent a decade operating p
 
 # Hi, I'm Jackson
 
-I'm a Philadelphia-based software engineer. Before moving into software, I spent a decade running production infrastructure, an experience that shaped how I write code. I think about failure modes first, like what happens when an API throttles, a retry sends duplicate messages, or nobody is watching at 3am. I value correctness, testability, and systems that run without me.
+I'm a Philadelphia-based software engineer with a background in infrastructure and DevOps. I value correctness, testability, and reliability, and I'd rather build the boring thing that fits than the impressive thing that looks good on my résumé.
 
-This site is where I write up how I work: the principles I go by, the projects behind them, and what I'd do differently next time. If you're hiring, [experience](/experience/) has my career history and skills.
+On this site, I discuss work, principles, projects, what's gone well, and what hasn't. If you're hiring, the [experience page](/experience/) has my résumé.
 
-I'm always happy to talk shop, or to help if you're earlier in your career. [Email me](mailto:jackson@jacksonasmith.com) or find me on [LinkedIn](https://www.linkedin.com/in/jackson-a-smith/).
+Always happy to talk shop or offer advice if you're looking for any. [Email me](mailto:jackson@jacksonasmith.com) or find me on [LinkedIn](https://www.linkedin.com/in/jackson-a-smith/).
 
 ## Impact
 
