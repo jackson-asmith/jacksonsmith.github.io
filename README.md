@@ -19,7 +19,7 @@ I'm a software engineer who spent ten years running production infrastructure be
 
 ## License
 
-Content © Jackson Smith. Feel free to fork the structure for your own site, but please don't copy my resume content verbatim.
+Content © Jackson Smith. Feel free to fork the structure for your own site, but please don't copy my résumé content verbatim.
 
 ## Contact
 
