@@ -7,7 +7,7 @@ image: /assets/img/social/principles.png
 
 # How I approach engineering
 
-I want the infrastructure I build to be invisible when it works and recoverable when it breaks. I try to build systems that last, and I mentor, document, and automate so that others can pick up where I left off.
+I want the infrastructure, systems, or whatever else I build to be invisible when they work and recoverable when things break. My goal is building systems that last, can be explained to others—including those I mentor—and are documented well enough that others can pick up where I left off.
 
 These principles came out of a decade of running production systems.
 
