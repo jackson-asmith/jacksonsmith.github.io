@@ -14,11 +14,11 @@ Need a résumé? <button type="button" class="print-button">Save this page as a 
 
 ## Key Projects & Initiatives
 
-* **Shared Library Engineering**: Replaced copy-pasted helpers across 12 repos with shared, versioned modules (retry, email, HTTP resilience, GitHub platform primitives). The email module is now the mail standard for other Corporate Technology teams. Brought core automation to library standards: manifests, versioning, public/private API separation, docs, and the team's first unit tests with CI on every push and PR.
+* **Shared Library Engineering**: Replaced copy-pasted helpers with shared, versioned modules (retry, email, HTTP resilience, GitHub platform primitives), now rolling out across all 12 team repos. The email module is now the mail standard for other Corporate Technology teams. Brought core automation to library standards: manifests, versioning, public/private API separation, docs, and the team's first unit tests with CI on every push and PR.
 
 * **High Availability Architecture**: Part of the operations team that removed the single point of failure in core SQL infrastructure with a three-node availability group (sub-15-minute RTO), one piece of taking the platform from 40–60% to 99.99% availability.
 
-* **Legacy Infrastructure Modernization**: Led strategic refactoring of critical systems (internal DNS, certificate lifecycle, syslog normalization) reducing operational escalations by 50% over 12 months through systematic reliability improvements and automation.
+* **Legacy Infrastructure Modernization**: Refactored critical systems (internal DNS, certificate lifecycle, syslog normalization), cutting operational escalations 50% over 12 months.
 
 * **Security Engineering**: Partnered with InfoSec as a trusted technical contributor across Zero Trust network deployment (Zscaler), certificate authority migration (Entrust → DigiCert with Azure KeyVault automation), PKI lifecycle management, and major security incident response.
 
