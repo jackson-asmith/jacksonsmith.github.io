@@ -28,14 +28,14 @@ Need a résumé? <button type="button" class="print-button">Save this page as a 
 
 ### Software Engineer | Public Consulting Group; Remote -- March 2026–Present
 
-Technical owner of all code for prodapps, the Corporate Technology team that turns PCG's enterprise platforms into reliable, governed services and automation (four engineers, 12 repos). I turn one-off automation into reusable, tested engineering components.
+Technical owner of all code for prodapps, the Corporate Technology team that turns PCG's enterprise platforms into reliable, governed services and automation (four engineers, 12 repos). Turns one-off automation into reusable, tested engineering components.
 
 #### Shared Libraries & Engineering Standards
 
-* Replaced copy-pasted helpers with shared, versioned modules. Each app had its own retry and email logic, causing drift and unclear ownership. I made the case and built the modules; the email module is now the mail standard for other Corporate Technology teams and is rolling out across all 12 of our repos.
+* Replaced copy-pasted helpers with shared, versioned modules. Each app had its own retry and email logic, causing drift and unclear ownership. Made the case for the modules and built them; the email module is now the mail standard for other Corporate Technology teams and is rolling out across all 12 team repos.
 * Standardized HTTP resilience (bounded retries, backoff, Retry-After handling), ending per-app reimplementations.
 * Modernized email with a backward-compatible drop-in for Send-MailMessage: Graph by default, SMTP fallback, transport hidden from callers.
-* Brought core automation to library standards: manifests, versioning, public/private API separation, docs, and the team's first unit tests with CI on every push and PR.
+* Brought core automation to library standards: manifests, versioning, public/private API separation, docs, and test coverage.
 
 #### GitHub Platform & Governance
 
@@ -46,10 +46,9 @@ Technical owner of all code for prodapps, the Corporate Technology team that tur
 
 #### Testing, CI & AI-Assisted Development
 
-* Established the team's first Pester unit test suite and reusable shared test infrastructure for an existing codebase, creating automated quality gates where none existed.
-* Configured CI executing Pester tests on every push and PR, enforcing code quality standards from day one.
+* Established the team's first Pester unit test suite, shared test infrastructure, and CI running on every push and PR, adding automated quality gates to an existing codebase that had none.
 * Authored a GitHub Copilot custom-instructions file codifying the team's PowerShell style guide, cutting recurring AI-generated anti-patterns across the codebase before changes reach review.
-* Use a structured AI-assisted development workflow daily: documenting research findings and implementation plans before generating code, with explicit review checkpoints to correct assumptions and scope, and the same tests and CI gates as any other change, so I keep architectural control over AI-authored code instead of accepting output wholesale.
+* Use a structured AI-assisted development workflow daily: research findings and implementation plans are documented before any code is generated, with explicit review checkpoints to correct assumptions and scope. AI-authored code goes through the same tests and CI gates as any other change, preserving architectural control instead of accepting output wholesale.
 
 <div class="no-print" markdown="1">
 
@@ -75,7 +74,7 @@ Core member of the operations team that took a 1,200-server hybrid Azure/VMware 
 #### How we got there (team efforts where I was a core contributor)
 
 * Removed the SQL single point of failure with a three-node availability group (sub-15-minute RTO).
-* Rebuilt backup on NetBackup with Azure archive tier, improving RTO from 24 hours to 4; ran biannual DR validation for line-of-business apps.
+* Rebuilt backup on NetBackup with Azure archive tier, improving RTO from 24 hours to 4; ran semiannual DR validation for line-of-business apps.
 * Migrated workloads to Server 2022 and RHEL 8/9 18 months ahead of end of life.
 * Federated identity across 20+ M365/Entra ID tenants from a single on-prem AD source.
 * Moved the certificate authority from Entrust to DigiCert in six months, with Azure Key Vault automating renewals.
@@ -143,8 +142,8 @@ Core member of the operations team that took a 1,200-server hybrid Azure/VMware 
 
 ### Open Source
 
-* **Microsoft Kiota retry safety:** Took the rule behind [Keel](/projects/keel/), my PowerShell automation modules (never resend a request that may already have been processed), upstream to Microsoft Kiota, the HTTP runtime under the Microsoft Graph SDKs. After I reported the bug and fixed it in .NET, the maintainer asked me to port it to every language. Designed an opt-in setting that retries a non-idempotent request (POST, PATCH) only when the server is known not to have processed it. Implemented it in all 8 language SDKs ([.NET](https://github.com/microsoft/kiota-dotnet/pull/864), [Go](https://github.com/microsoft/kiota-http-go/pull/312), [Java](https://github.com/microsoft/kiota-java/pull/2251), [Python](https://github.com/microsoft/kiota-python/pull/897), [TypeScript](https://github.com/microsoft/kiota-typescript/pull/2230), [PHP](https://github.com/microsoft/kiota-php/pull/143), [Ruby](https://github.com/microsoft/kiota-ruby/pull/225), [Dart](https://github.com/microsoft/kiota-dart/pull/179)), tracing how each runtime orders its redirect and retry middleware, what a retry resends, and which extension points exist.
-* After automated review flagged a 303-redirect edge case in Dart, found the same flaw in Go, where the rule could resend an already-accepted POST; fixed both and documented a library-level limitation in Dart. All 8 PRs merged upstream. [Write-up: one retry fix, eight SDKs](/writing/2026/one-retry-fix-eight-sdks/).
+* **Microsoft Kiota retry safety:** Took a core rule of [Keel](/projects/keel/), my PowerShell automation modules, upstream to Microsoft Kiota, the HTTP runtime under the Microsoft Graph SDKs: never resend a request that may already have been processed. After I reported the bug and fixed it in .NET, the maintainer asked me to port it to every language. Designed an opt-in setting that retries a non-idempotent request (POST, PATCH) only when the server is known not to have processed it. Implemented it in all eight language SDKs ([.NET](https://github.com/microsoft/kiota-dotnet/pull/864), [Go](https://github.com/microsoft/kiota-http-go/pull/312), [Java](https://github.com/microsoft/kiota-java/pull/2251), [Python](https://github.com/microsoft/kiota-python/pull/897), [TypeScript](https://github.com/microsoft/kiota-typescript/pull/2230), [PHP](https://github.com/microsoft/kiota-php/pull/143), [Ruby](https://github.com/microsoft/kiota-ruby/pull/225), [Dart](https://github.com/microsoft/kiota-dart/pull/179)), tracing how each runtime orders its redirect and retry middleware, what a retry resends, and which extension points exist.
+* After automated review flagged a 303-redirect edge case in Dart, found the same flaw in Go, where the rule could resend an already-accepted POST; fixed both and documented a library-level limitation in Dart. All eight PRs merged upstream. [Write-up: one retry fix, eight SDKs](/writing/2026/one-retry-fix-eight-sdks/).
 
 <div class="no-print" markdown="1">
 
