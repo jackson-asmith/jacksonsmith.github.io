@@ -34,13 +34,14 @@ Context for each number is on the [experience](/experience/) page.
 
 ## Current focus
 
-I'm most interested in internal platforms, developer tooling, and reliability engineering.
+I'm currently focused on internal platforms, developer tooling, reliability engineering, and observability.
+
+At work I'm:
 
 * Bringing test coverage and CI quality gates to existing codebases
-* Reliable, unattended API integrations with Microsoft Graph, GitHub, and identity platforms
-* GitHub Enterprise governance and developer experience that doesn't slow teams down
-* AI-assisted development with explicit research, planning, and review checkpoints
-* Observability and reliability engineering
+* Building reliable, unattended API integrations for Microsoft Graph, GitHub, and identity platforms
+* Managing GitHub Enterprise governance while ensuring a good developer experience
+* Developing software with AI assistance, making sure the AI and I agree on what needs to be done and how before it writes any code, then reviewing the code it writes
 
 ## Selected work
 
