@@ -26,7 +26,7 @@ The retry is a bodyless GET to an endpoint that was only ever sent a POST. The b
 
 My [pull request](https://github.com/microsoft/kiota-typescript/pull/2238) made the smallest change I could see: the redirect handler recorded the URL it followed, and the retry handler resent to that URL. The order of the handlers stayed the same.
 
-I knew there was another way. The Python, Java, PHP and Ruby SDKs already run the redirect handler before the retry handler, which I'd seen while porting. With that order, the retry handler only ever sees one hop, so the bug can't happen. But the default order is behavior every TypeScript client inherits, and changing it felt like the maintainers' decision, not something to slip into a bug fix. So I didn't propose it.
+I knew there was another way. The Python, Java, PHP and Ruby SDKs already run the redirect handler before the retry handler, which I'd seen while porting. With that order, the retry handler only ever sees one hop, so the bug can't happen. But the default order is behavior every TypeScript client inherits, and I assumed each SDK had its own history and reasons for the order it uses. Rearchitecting that felt like a maintainer decision. As a contributor, I just wanted my issue fixed, so I didn't propose it.
 
 ## Four rounds of review
 
@@ -37,9 +37,9 @@ An automated reviewer looked at the pull request four times in under an hour, an
 3. The copy dropped headers created by another fetch implementation, and options inherited from a prototype. I narrowed what the copy touched.
 4. The copy could drop options defined as getters on a class.
 
-Each fix was correct, and each one made the next problem possible. The bug was never really in the copying. The copying only existed because two handlers had to share state about a request that one of them was rewriting.
+Each fix was correct, and each one made the next problem possible. The copying only existed because two handlers had to share state about a request that one of them was rewriting.
 
-That's the signal I should have read earlier. When every fix opens a new edge case in the same mechanism, the mechanism is the problem.
+That's the signal I should have read earlier.
 
 ## The better fix
 
@@ -55,7 +55,7 @@ I had working code that hadn't been pushed. I could have pushed it and asked the
 
 So I closed mine about an hour and a half after theirs opened, with one comment saying that #2239 covered my fix and more, and naming what it added. #2239 merged that afternoon and closed #2233.
 
-Nothing that mattered was lost. The bug report started the work, #2239 links back to my pull request, and the review discussion is where the order change was asked for. The goal was never to merge my diff. It was to stop the SDK from resending a request to the wrong URL.
+It didn't sting. I'm helping out where I can, and while it's exciting when a fix for an issue I found uses my code, it's also fine when the maintainers can do it better. The bug report started the work, #2239 links back to my pull request, and the review discussion is where the order change was asked for. Part of working with other people is recognizing the quality of their work, crediting them, and encouraging their solution when it's better than your own.
 
 ## What I'd do differently
 

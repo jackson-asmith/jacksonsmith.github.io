@@ -14,15 +14,13 @@ The result was about what you'd expect, and more useful than I expected.
 
 gh-baseline is a gh extension for auditing GitHub repository security baselines. Its core design is a collect-then-evaluate pipeline: GitHub API calls produce a snapshot, and a set of pure functions evaluate the snapshot against a policy. The boundary keeps checks fast, testable, and reproducible without network access.
 
-Copilot's review flagged ten items across P0, P1, and P2. It opened with a disclaimer: direct retrieval of the source tree was blocked, so confidence was high in architectural recommendations and medium in implementation-level observations. That honesty mattered.
+Copilot's review flagged ten items across P0, P1, and P2. It opened with a disclaimer: direct retrieval of the source tree was blocked, so confidence was high in architectural recommendations and medium in implementation-level observations.
 
 Most of the P0 items were already done, including strict unknown handling, schema versioning, and hardened redirect handling. `--fail-on-unknown` existed, schema versioning was at v3, and the redirect protection was in place. Copilot couldn't see the code, so it flagged what any thoughtful reviewer would flag for a tool at this stage, which was the most it could do with the information it had.
 
 The package restructure recommendation was wrong. Copilot suggested splitting into eight packages: `internal/collector`, `internal/finding`, `internal/report`, `internal/exitpolicy`, and so on. For a tool with five real users and one maintainer, that's premature architecture, the kind of structure you grow into once the seams start to hurt instead of one you impose to satisfy a diagram. I filed it as "revisit at scale" and moved on.
 
-But one item was worth acting on.
-
-The review flagged the workflow inspection boundary as the weakest part of the architecture. Workflow checks were being run against raw YAML strings stored in the snapshot. The checks were parsing their own evidence at evaluation time, every time, including during offline re-evaluation with `--snapshot`. That meant a workflow YAML change between collection and evaluation would produce different results. The effective check inputs weren't stable.
+The one item worth acting on was the workflow inspection boundary, which the review flagged as the weakest part of the architecture. Workflow checks were being run against raw YAML strings stored in the snapshot. The checks were parsing their own evidence at evaluation time, every time, including during offline re-evaluation with `--snapshot`. That meant a workflow YAML change between collection and evaluation would produce different results. The effective check inputs weren't stable.
 
 I'd half-noticed this before. Seeing it written out as "checks parse at evaluation time, not at collection time" turned a known rough edge into the next thing I fixed.
 
