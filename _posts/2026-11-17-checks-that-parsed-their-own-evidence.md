@@ -30,10 +30,10 @@ This became `WorkflowEvidence` in the snapshot schema. The collector runs `workf
 
 It also unlocked two new checks in the same release cycle: `workflow.token-permissions-scope`, which catches `permissions: write-all` (declared permissions, but not least-privilege), and `workflow.reusable-callee-pinned`, which catches reusable workflow calls not pinned to a commit SHA. That's the same supply-chain risk as an unpinned action, one layer up.
 
-The slop creep post warns against rubber-stamping LLM output and letting fluency stand in for the judgment that should follow it. What worked here was supplying the domain knowledge Copilot told me it lacked.
+The slop creep post warns against rubber-stamping LLM output and letting fluency stand in for the judgment that should follow it. What I could add was the context Copilot didn't have. gh-baseline is a small tool I built for my own convenience and keep improving to complement larger, better-established tools, so I could judge each recommendation against its real users and scale.
 
 Because Copilot told me upfront it couldn't read the source, I checked every implementation-level observation against the code. That's how I knew several P0 items were already done, and that the package restructure was the wrong call at this scale, since I knew where the friction was. The workflow inspection boundary was a problem I'd thought about before, but seeing it written as a crisp diagnosis made it easier to act on.
 
-The value wasn't in the review. It was in having enough context to know which ten percent of the review was right.
+That context is how I knew which ten percent of the review was right. What I don't know yet is what the same review would have found if it could read the source.
 
 gh-baseline is at [github.com/jackson-asmith/gh-baseline](https://github.com/jackson-asmith/gh-baseline). The `WorkflowEvidence` change landed in v0.8.0.
