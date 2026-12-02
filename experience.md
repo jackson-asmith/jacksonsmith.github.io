@@ -28,7 +28,7 @@ Need a résumé? <button type="button" class="print-button">Save this page as a 
 
 ### Software Engineer | Public Consulting Group; Remote -- March 2026–Present
 
-Technical owner of all code for prodapps, the Corporate Technology team that turns PCG's enterprise platforms into reliable, governed services and automation (four engineers, 12 repos). Turns one-off automation into reusable, tested engineering components.
+Technical owner of all code for prodapps, the Corporate Technology team that turns PCG's enterprise platforms into reliable, governed services and automation (four engineers, 12 repos). I turn one-off automation into reusable, tested engineering components.
 
 #### Shared Libraries & Engineering Standards
 
