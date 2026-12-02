@@ -103,7 +103,7 @@ Core member of the operations team that took a 1,200-server hybrid Azure/VMware 
 
 #### Proactive Modernization & Business Continuity
 
-* Led early adoption of Windows 11 and Server 2019, migrating infrastructure 24 months ahead of Windows 10/Server 2012 R2 EOL, and built PowerShell and MDT deployment tooling for zero-touch provisioning.
+* Led early adoption of Windows 11 and Server 2019, moving desktops off Windows 10 about 3.5 years before its end of life and servers off Server 2012 R2 24 months before its end of life. Built PowerShell and MDT deployment tooling for zero-touch provisioning.
 * Served as technical lead for County Disaster Recovery and Business Continuity planning. When about 300 staff went remote in 2020, expanded VPN capacity from about 15 users to 300 and made sure every site had redundant ISP failover. Most staff stayed hybrid on that setup.
 * Mentored two junior system administrators.
 
@@ -124,7 +124,7 @@ Core member of the operations team that took a 1,200-server hybrid Azure/VMware 
 
 * Moved multi-site clients from on-premises Active Directory and Exchange to Azure AD and Microsoft 365 with zero data loss.
 * Kept client Windows and Linux servers at 99.9% uptime through configuration management and patching.
-* Coordinated infrastructure deployments with vendor partners, ensuring structured cabling and equipment installations met performance and compliance standards.
+* Coordinated infrastructure deployments with local vendors and clients' preferred partners, ran site walkthroughs with project managers and technicians, and signed off on the finished cabling and equipment installs.
 
 </div>
 
