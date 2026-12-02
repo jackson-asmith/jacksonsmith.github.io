@@ -20,7 +20,7 @@ Need a résumé? <button type="button" class="print-button">Save this page as a 
 
 * **Legacy Infrastructure Modernization**: Refactored critical systems (internal DNS, certificate lifecycle, syslog normalization), cutting operational escalations 50% over 12 months.
 
-* **Security Engineering**: Partnered with InfoSec as a trusted technical contributor across Zero Trust network deployment (Zscaler), certificate authority migration (Entrust → DigiCert with Azure KeyVault automation), PKI lifecycle management, and major security incident response.
+* **Security Engineering**: Worked with InfoSec on the Zscaler Zero Trust rollout (deployed the connectors, helped write the policies, and cut over 3,500 users), the certificate authority migration (Entrust → DigiCert with Azure KeyVault automation), PKI lifecycle management, and major security incident response.
 
 </div>
 
@@ -83,9 +83,9 @@ Core member of the operations team that took a 1,200-server hybrid Azure/VMware 
 
 #### Also
 
-* Helped manage our Azure environment.
-* Partnered with InfoSec on the Zscaler Zero Trust rollout and incident response.
-* Worked with developers on Java production issues, cutting MTTR 40%.
+* Helped run our Azure VMs, applications, and application-layer gateways, and owned Entra ID and the automation around it.
+* Deployed the connectors, helped write the policies, and handled cutover for 3,500 users in InfoSec's Zscaler Zero Trust rollout, and worked with InfoSec on incident response.
+* Was a second set of eyes for our Java developers on production issues, through log analysis, app server tuning, and reading the code itself. They'd walk me through what the application should be doing, and between my questions and their answers we'd usually find what was wrong, cutting MTTR 40%.
 
 </div>
 
@@ -99,12 +99,12 @@ Core member of the operations team that took a 1,200-server hybrid Azure/VMware 
 
 * Replaced in-house Ghost imaging (several hours per machine, four at a time) with Dell factory provisioning via Image Assist and an automated PowerShell image-build pipeline, so devices were dropshipped plug-and-play to 18 branches. Lease refreshes across a 1,000-device fleet went from one library per day to several, freeing two of three technicians from several weeks of rollout work each cycle.
 * Modernized network infrastructure across 18 public libraries by replacing legacy Cisco wireless controller with cloud-managed Meraki platform, reducing support overhead by 60% and cutting licensing costs by 40%.
-* Empowered librarians to own content updates via basic HTML and CSS training, reducing website update request time from 3-5 days to same day delivery.
+* Taught 5–10 reference librarians enough HTML and CSS to publish their own content on our two websites (one I hosted, one on a CMS), so updates went live the same day instead of in 3–5 days.
 
 #### Proactive Modernization & Business Continuity
 
-* Led early adoption of Windows 11 and Server 2019, migrating infrastructure 24 months ahead of Windows 10/Server 2012 R2 EOL, building automated deployment tooling using PowerShell and MDT to ensure zero-touch provisioning.
-* Served as technical lead for County Disaster Recovery and Business Continuity planning, architecting high-availability solutions including VPN failover, ISP redundancy, and remote work enablement that ensured seamless operations during 2020 pandemic transition.
+* Led early adoption of Windows 11 and Server 2019, migrating infrastructure 24 months ahead of Windows 10/Server 2012 R2 EOL, and built PowerShell and MDT deployment tooling for zero-touch provisioning.
+* Served as technical lead for County Disaster Recovery and Business Continuity planning. When about 300 staff went remote in 2020, expanded VPN capacity from about 15 users to 300 and made sure every site had redundant ISP failover. Most staff stayed hybrid on that setup.
 * Mentored two junior system administrators.
 
 </div>
@@ -113,8 +113,8 @@ Core member of the operations team that took a 1,200-server hybrid Azure/VMware 
 
 <div class="no-print" markdown="1">
 
-* Delivered technical support for 2,500+ users across hybrid VMware/Windows/Linux environment while maintaining 95%+ CSAT scores through consistent communication and rapid resolution.
-* Acted as technical advisor to County Disaster Recovery and Business Continuity committees, providing expertise on high-availability architecture, network redundancy strategies, and ISP failover configurations to ensure operational resilience.
+* Supported 2,500+ users across a hybrid VMware/Windows/Linux environment with 95%+ CSAT.
+* Advised the County Disaster Recovery and Business Continuity committees on high-availability architecture, network redundancy, and ISP failover.
 
 </div>
 
@@ -122,8 +122,8 @@ Core member of the operations team that took a 1,200-server hybrid Azure/VMware 
 
 <div class="no-print" markdown="1">
 
-* Executed cloud migration projects for multi-site clients, moving them from on-premise Active Directory/Exchange to Azure AD and Microsoft 365 with zero data loss.
-* Maintained 99.9% uptime across diverse Windows and Linux server environments through proactive configuration management and optimized patching workflows.
+* Moved multi-site clients from on-premises Active Directory and Exchange to Azure AD and Microsoft 365 with zero data loss.
+* Kept client Windows and Linux servers at 99.9% uptime through configuration management and patching.
 * Coordinated infrastructure deployments with vendor partners, ensuring structured cabling and equipment installations met performance and compliance standards.
 
 </div>
