@@ -147,6 +147,12 @@ Core member of the operations team that took a 1,200-server hybrid Azure/VMware 
 
 <div class="no-print" markdown="1">
 
+* Later found the same class of bug in Mailozaurr, a PowerShell email module, where Graph sends were retried after a 504 and the SMTP fallback could deliver a second copy. Reported it with a related fallback failure, and the maintainer fixed both the same day ([#747](https://github.com/EvotecIT/Mailozaurr/issues/747), [#748](https://github.com/EvotecIT/Mailozaurr/issues/748)).
+
+</div>
+
+<div class="no-print" markdown="1">
+
 ### Home Projects
 
 * Local LLM Infrastructure & Fine-Tuning: Run local models through Ollama (currently Qwen and DeepSeek) for private experimentation. Previously ran Mixtral 8x7B and 8x22B and fine-tuned a custom Mixtral 8x7B model, gaining hands-on experience with model architecture, quantization, and GPU resource optimization.
