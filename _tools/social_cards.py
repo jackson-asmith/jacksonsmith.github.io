@@ -165,3 +165,6 @@ card("post-four-releases.png", "Writing",
 card("post-fix-i-closed.png", "Writing",
      "The fix I closed",
      "Four review rounds pointed at the design, not the code.")
+card("post-exit-code.png", "Writing",
+     "An exit code isn’t an answer",
+     "dig exits 0 when the resolver fails.")
