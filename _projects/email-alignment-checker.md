@@ -3,7 +3,7 @@ title: Email alignment checker
 description: How a scheduled GitHub Actions workflow that monitors SPF, DKIM, and DMARC went from 350 noisy commits to quiet, fail-safe, and self-sustaining.
 summary: A scheduled GitHub Actions workflow that monitors this domain's mail authentication records, and the three iterations it took to make it quiet, honest, and self-sustaining.
 date: 2026-06-12
-updated: 2026-11-23
+updated: 2026-12-09
 order: 3
 principles: [Automation must reduce risk, Reliability is a feature, Testing comes before trust]
 repo: https://github.com/jackson-asmith/email-alignment-checker
@@ -24,7 +24,7 @@ It worked, but it was noisy. The generated table included the current time, so e
 ## Constraints
 
 * **Public by design.** Everything runs in a public repository against public DNS, so there's nothing sensitive to protect. But the output is public too, so wrong output is visible to anyone who looks.
-* **No infrastructure.** No servers, no paid monitoring service. It uses only GitHub Actions and `dig`.
+* **No infrastructure.** No servers, no paid monitoring service. It uses only GitHub Actions, `dig`, and Python's standard library.
 * **Unattended.** It had to keep working for months without anyone looking at it.
 
 ## Options considered
@@ -62,14 +62,16 @@ flowchart TD
 
 ## Safeguards
 
-* `set -euo pipefail`, and scoring written so that a non-passing check can't abort the run
-* Timeouts and bounded retries on every DNS query (`+time=5 +tries=3`)
-* DMARC policy parsing anchored to the start of a tag, so a subdomain policy (`sp=reject`) can't be mistaken for the domain policy (`p=`)
+* The checks live in a Python script with 32 unit tests, which run in CI whenever the script or tests change
+* Timeouts and bounded retries on every DNS query (`+time=5 +tries=3`), and only `NOERROR` and `NXDOMAIN` count as answers, because `dig` exits 0 even when the resolver returns `SERVFAIL`
+* DMARC passes only at `p=reject` covering all mail and all subdomains, so a weaker subdomain policy (`sp=`), policy for subdomains that don't exist (`np=`), or `pct` below 100 is a warning
+* SPF follows every `include:` and `redirect=` and fails past the 10-lookup limit that receivers enforce, or on an include loop
 * MX results sorted by priority so the reported primary is stable between runs
 * The workflow fails if the README's start/end markers are missing, instead of mangling the file
 * A concurrency group plus rebase-before-push, so overlapping runs can't race each other
 * Least-privilege permissions: `contents: write` for its own README and status file, and `actions: write` for the keepalive, nothing else
 * A run summary written on every execution, even on failure
+* A score drop publishes the new status and then fails the run, so GitHub emails me instead of the regression sitting quietly on a badge
 
 ## Outcome
 
@@ -78,17 +80,17 @@ flowchart TD
 * It checks what's published in DNS: the MX, SPF, and DMARC records and a set of common DKIM selectors. It doesn't send and inspect a real message, so it can't confirm alignment for mail as delivered, or for a DKIM selector it doesn't know to check.
 * The workflow keeps its own schedule alive without any manual intervention.
 * **Update, September 29: it moved to [its own repository](https://github.com/jackson-asmith/email-alignment-checker), with its commit history.** The profile README can't keep showing a table this workflow writes unless the workflow gets a credential that can write to another repository. A long-lived token with write access, used by a job that runs unattended four times a day, is more risk than a status table is worth. So the workflow now also publishes a small `status.json`, and the profile shows it as a badge that reads that file. It follows the same rules as the table: it changes only when the records do, and a run with any resolver error publishes nothing. The trade-offs are recorded in an architecture decision record, [ADR 0001](https://github.com/jackson-asmith/email-alignment-checker/blob/main/docs/adr/0001-publish-status-as-a-badge.md).
+* **Update, December 3: the checks moved out of inline YAML into a tested Python script.** Reviewing the move found that a `SERVFAIL` had still been reported as a missing record, because `dig` exits 0 when the resolver fails, and that `?all` and `+all` passed even though they let anyone send mail. Both are fixed and covered by tests. The SPF check now counts DNS lookups, and the DMARC check looks at the subdomain policies as well as the main one. The domain now comes from a repository variable, so anyone can [fork it](https://github.com/jackson-asmith/email-alignment-checker#use-it-for-your-own-domain) to monitor their own domain.
 
 ## Principles demonstrated
 
 * **[Automation must reduce risk, not create it](/principles/#2-automation-must-reduce-risk-not-create-it):** the most important change was teaching the workflow the difference between "I couldn't check" and "it's broken", which mattered more than any new feature.
 * **[Reliability is a feature](/principles/#1-reliability-is-a-feature):** it runs unattended, fails safe, and keeps itself running.
-* **[Testing comes before trust](/principles/#5-testing-comes-before-trust):** each fix came from checking what the automation did instead of assuming it worked. The next item below is where that's still unfinished.
+* **[Testing comes before trust](/principles/#5-testing-comes-before-trust):** each fix came from checking what the automation did instead of assuming it worked, and moving the checks into a tested script turned up two bugs that months of quiet runs had hidden.
 
 ## Lessons learned
 
 * **Output that includes the time is never stable.** Any change detection has to compare the data, not the rendered output.
 * **"Empty" is ambiguous.** Distinguish "absent" from "unknown" as early as possible, and let unknown block consequential actions.
 * **Fixing one problem can create another.** Making the workflow quiet is what exposed the inactivity shutdown. It's worth asking what else depended on the old behavior.
-* **What I'd do next:**
-  * Move the parsing logic out of inline YAML into a script with unit tests covering SPF, DMARC, and resolver-failure cases.
+* **An exit code isn't an answer.** `dig` reports success when the resolver fails, so the response status is what tells you whether you got an answer.
